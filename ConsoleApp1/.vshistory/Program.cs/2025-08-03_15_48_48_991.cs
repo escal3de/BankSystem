@@ -1,0 +1,40 @@
+﻿using System; 
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string s = Console.ReadLine();
+
+            string word = string.Empty;
+            string[] words = [];
+
+            int[] first = [];
+            int[] second = [];
+
+            bool isRun = true;
+
+            while (isRun)
+            {
+                foreach (char c in s)
+                {
+                    if (c == '[')
+                    {
+                        first.Append(s.IndexOf(c));
+                    }
+
+                    if (c == ']')
+                    {
+                        second.Append(s.IndexOf(c));
+                    }
+                }
+
+                words.Append(word);
+            }
+
+            Console.WriteLine(string.Join(", ", words));
+        }
+    }
+}

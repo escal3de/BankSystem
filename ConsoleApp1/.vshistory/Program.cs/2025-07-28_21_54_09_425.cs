@@ -1,0 +1,19 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string s = Console.ReadLine();
+
+            int bigLetterCounter = 0;
+            int smallLetterCounter = 0;
+            foreach (char c in s)
+            {
+
+            }
+        }
+    }
+}

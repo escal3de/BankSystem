@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    internal class Command
+    {
+        public static List<string> users = new List<string>();
+
+        static void Command_Create()
+        {
+            string user = Console.ReadLine();
+            int id = int.Parse(Console.ReadLine());
+
+            
+
+            Console.WriteLine();
+        }
+    }
+}

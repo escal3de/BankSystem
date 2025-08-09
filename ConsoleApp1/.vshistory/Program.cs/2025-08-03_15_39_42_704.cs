@@ -1,0 +1,30 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string s = Console.ReadLine();
+            string[] words = [];
+
+            string word = string.Empty;
+
+            foreach (char c in s)
+            {
+                if (c == '[')
+                {
+                    if (c == ']')
+                    {
+                        break;
+                    }
+
+                    word += c;
+                }
+            }
+
+            Console.WriteLine(word);
+        }
+    }
+}

@@ -1,0 +1,64 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    public class Program
+    {
+        public static bool CharDistanceMode = false;
+        public static string[] commands = ["create", "all_users", "remove_user", "clear", "add_money", "remove_money", "help"];
+        private static void aaa(string[] args)
+        {
+            bool isRun = true;
+
+            while (isRun)
+            {
+                Console.Clear();
+
+                Console.Write("Turn on Char Distance Mode? (Y | N): ");
+
+                string turnOn = Console.ReadLine().ToLower();
+
+                switch (turnOn)
+                {
+                    case "y": CharDistanceMode = true; isRun = false; break;
+                    case "n": CharDistanceMode = false; isRun = false; break;
+                    default: Console.WriteLine("Uncorrect choice. Try again."); break;
+                }
+
+                Console.WriteLine("for continue press ENTER");
+                Console.ReadKey();
+            }
+
+            isRun = true;
+
+            while (isRun)
+            {
+                Console.Clear();
+
+                Console.Write($"Choose a command: {string.Join(", ", commands)}, stop: ");
+                string choice = Console.ReadLine().ToLower();
+                string result = CharDistance.ChoiceHandler(choice, commands).ToLower();
+
+                if (result == "stop") isRun = false;
+                else CommandCheck(result);
+
+                Console.ReadKey();
+            }
+        }
+
+        static void CommandCheck(string command)
+        {
+            switch (command)
+            {
+                case "create": Command.Create(); break;
+                case "all_users": Command.ShowAllUsers(); break;
+                case "remove_user": Command.RemoveUser(); break;
+                case "clear": Command.Clear(); break;
+                case "add_money": Command.AddMoney(); break;
+                case "remove_money": Command.RemoveMoney(); break;
+                case "help": Tools.Help(); break;
+                default: Console.WriteLine("Command not found"); break;
+            }
+        }
+    }
+}

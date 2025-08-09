@@ -1,0 +1,22 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main()
+        {
+            int n = 3;
+            string[] names = { "Игорь Кузнецов", "Елена Соколова", "Максим Петров" };
+            AddNumbers(names);
+        }
+
+        static void AddNumbers(params string[] peoples)
+        {
+            for (int i = 0; i < peoples.Length; i++)
+            {
+                Console.WriteLine(i + peoples[i]);
+            }
+        }
+    }
+}

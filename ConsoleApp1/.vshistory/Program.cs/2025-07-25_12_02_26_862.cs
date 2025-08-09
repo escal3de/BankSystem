@@ -1,0 +1,29 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main()
+        {
+            int n = 72;
+            int[] numbers = { 43, 85, 34, 21, 90, 123, 4, 6 };
+            FindMax(n, numbers);
+        }
+
+        static void FindMax(int n, params int[] numbers)
+        {
+            int max = 0;
+
+            foreach (int num in numbers)
+            {
+                if (num <= n && num > max)
+                {
+                    max = num;
+                }
+            }
+
+            Console.WriteLine(max);
+        }
+    }
+}

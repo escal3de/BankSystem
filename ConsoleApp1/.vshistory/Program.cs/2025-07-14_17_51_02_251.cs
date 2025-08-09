@@ -1,0 +1,26 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string ldown = Console.ReadLine();
+            string lup = Console.ReadLine();
+
+            Console.WriteLine(ldown[0]);
+
+            string ldownHours = ldown[0].ToString() + ldown[1].ToString();
+            string ldownMin = ldown[3].ToString() + ldown[4].ToString();
+
+            string lupHours = lup[0].ToString() + lup[1].ToString();
+            string lupMin = lup[3].ToString() + lup[4].ToString();
+
+            int formula = ((24 - Convert.ToInt32(ldownHours)) * 60) - Convert.ToInt32(ldownMin);
+            int formula2 = 
+
+            Console.WriteLine(formula);
+        }
+    }
+}

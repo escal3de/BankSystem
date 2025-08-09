@@ -1,0 +1,29 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string operation = "+";
+
+            bool IsSuccess = TryCalculateTotal(result: out double result, operation: operation, 3, 5.5, 7.1, 7.78, 19);
+
+            if (IsSuccess) Console.WriteLine(result);
+
+            else
+            {
+                Console.WriteLine("Невозможно выполнить операцию");
+            }
+        }
+
+        static bool TryCalculateTotal(out double result, string operation, params double[] numbers)
+        {
+            foreach (var number in numbers)
+            {
+
+            }
+        }
+    }
+}

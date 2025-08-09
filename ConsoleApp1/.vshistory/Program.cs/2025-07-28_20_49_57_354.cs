@@ -1,0 +1,20 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int n = Convert.ToInt32(Console.ReadLine());
+            string[] words = new string[n];
+
+            if (n < 1) return;
+        }
+
+        static string SearchPrefix(string[] words)
+        {
+            if (words.Length == 0) return;
+        }
+    }
+}

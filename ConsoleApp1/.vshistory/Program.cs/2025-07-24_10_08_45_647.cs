@@ -1,0 +1,21 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int age = 21;
+            Console.WriteLine("Возраст перед инкрементом: " + age);
+            Increment(age);
+            Console.WriteLine("Возраст после инкремента: " + age);
+        }
+
+        static itn Increment(int number)
+        {
+            number++;
+            Console.WriteLine("Возраст в методе: " + number);
+        }
+    }
+}

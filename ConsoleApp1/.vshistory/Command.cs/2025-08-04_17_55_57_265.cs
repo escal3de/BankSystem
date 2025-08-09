@@ -1,0 +1,101 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    internal class Command
+    {
+        public static List<string> users = new List<string>();
+        public static List<int> ids = new List<int>();
+
+        public static void Create()
+        {
+            try
+            {
+                Console.Write("Write username: ");
+                string user = Console.ReadLine();
+
+                Console.Write("Write ID: ");
+                int id = int.Parse(Console.ReadLine());
+
+                users.Add(user);
+                ids.Add(id);
+
+                Console.WriteLine($"Created user: name: {user}, id: {id}");
+            }
+
+            catch
+            {
+                Console.WriteLine("Write correct data");
+            }
+        }
+
+        public static void ShowAllUsers()
+        {
+            if (users.Count != 0 && ids.Count != 0 && users.Count == ids.Count)
+            {
+                for (int i = 0; i < users.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}. Name: {users[i]}, id: {ids[i]}");
+                }
+            }
+
+            else Console.WriteLine("Users not found");
+        }
+
+        public static void Remove()
+        {
+            Console.Write("Write a user: ");
+            string user = Console.ReadLine();
+
+            if (users.Count != 0 && ids.Count != 0 && users.Count == ids.Count)
+            {
+                if (user == "--last")
+                {
+                    users.Remove(users.First());
+                    ids.Remove(ids.First());
+
+                    Console.WriteLine($"Last user {user} with id {ids.First()} has been removed");
+                }
+
+                else
+                {
+                    Console.Write("Write a user ID: ");
+                    int id = int.Parse(Console.ReadLine());
+
+                    for (int i = 0; i < users.Count; i++)
+                    {
+                        if (user == users[i] && id == ids[i])
+                        {
+                            users.Remove(user);
+                            ids.Remove(id);
+
+                            Console.WriteLine($"User {user} with id {id} has been removed");
+                        }
+
+                        else Console.WriteLine("Users or id dont correct or not found");
+                    }
+                }
+            }
+
+            else Console.WriteLine("Users not found");
+        }
+
+        public static void Clear()
+        {
+            if (users.Count != 0 && ids.Count != 0 && users.Count == ids.Count)
+            {
+                for (int i = 0; i < users.Count;i++)
+                {
+                    users.Remove(users[i]);
+                    ids.Remove(ids[i]);
+                }
+            }
+
+            else Console.WriteLine("Users not found");
+        }
+    }
+}

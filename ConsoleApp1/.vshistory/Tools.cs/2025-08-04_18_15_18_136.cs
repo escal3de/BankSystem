@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.Design;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    internal class Tools
+    {
+        public static bool userIsExists()
+        {
+            if (Command.users.Count != 0 && Command.ids.Count != 0 && Command.users.Count == Command.ids.Count)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public static void Help()
+        {
+            Console.WriteLine("");
+        }
+    }
+}

@@ -1,0 +1,41 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp1
+{
+    internal class Command
+    {
+        public static List<string> users = new List<string>();
+        public static List<int> ids = new List<int>();
+
+        public static void Command_Create()
+        {
+            Console.Write("Write username: ");
+            string user = Console.ReadLine();
+
+            Console.Write("Write ID: ");
+            int id = int.Parse(Console.ReadLine());
+
+            users.Add(user);
+            ids.Add(id);
+
+            Console.WriteLine($"Created user: name: {user}, id: {id}");
+        }
+
+        public static void ShowAllUsers()
+        {
+            if (users.Count != 0)
+            {
+                for (int i = 0; i < users.Count; i++)
+                {
+                    Console.WriteLine($"Name: {users[i]}, Id: {ids[i]}");
+                }
+            }
+
+            else Console.WriteLine("Users not found");
+        }
+    }
+}

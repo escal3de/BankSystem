@@ -1,0 +1,36 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string answer = "Привет".ToLower();
+            string result = string.Empty;
+
+            while (true)
+            {
+                Console.WriteLine(result == string.Empty ? "Пока вы ничего не угадали" : $"Результат: {result}");
+
+                Console.Write("-> ");
+                char userInput = Convert.ToChar(Console.ReadLine());
+
+                foreach (char c in answer)
+                {
+                    if (c == userInput)
+                    {
+                        result += c;
+                    }
+                }
+
+                if (result == answer)
+                {
+
+                }
+
+                Console.Clear();
+            }
+        }
+    }
+}

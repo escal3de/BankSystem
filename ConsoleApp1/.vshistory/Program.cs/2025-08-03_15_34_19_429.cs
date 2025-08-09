@@ -1,0 +1,19 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string s = Console.ReadLine();
+            string[] words = [];
+
+            foreach (char c in s)
+            {
+                int first = s.IndexOf('[');
+                int second = s.IndexOf(']');
+            }
+        }
+    }
+}

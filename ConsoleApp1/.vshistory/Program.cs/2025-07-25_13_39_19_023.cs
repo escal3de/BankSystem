@@ -1,0 +1,64 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string operation = "+";
+
+            bool IsSuccess = TryCalculateTotal(result: out double result, operation: operation, 3, 5.5, 0, 7.78, 19);
+
+            if (IsSuccess) Console.WriteLine(result);
+            else
+            {
+                Console.WriteLine("Невозможно выполнить операцию");
+            }
+        }
+
+        static bool TryCalculateTotal(out double result, string operation, params double[] numbers)
+        {
+            bool isComplete = true;
+            result = 0;
+
+            switch (operation)
+            {
+                case "+": 
+                    foreach (var number in numbers)
+                    {
+                        result += number;
+                    }
+                    break;
+
+                case "-":
+                    foreach (var number in numbers)
+                    {
+                        result -= number;
+                    }
+                    break;
+
+                case "*":
+                    foreach (var number in numbers)
+                    {
+                        result *= number;
+                    }
+                    break;
+
+                case "/":
+                    foreach (var number in numbers)
+                    {
+                        if (number == 0)
+                        {
+                            result = 0;
+                            isComplete = false;
+                        }
+                        result /= number;
+                    }
+                    break;
+            }
+
+            return isComplete;
+        }
+    }
+}

@@ -1,0 +1,27 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string answer = "Привет";
+
+            while (true)
+            {
+                Console.Clear();
+
+                string userInput = Console.ReadLine();
+
+                for (int i = 0; i < answer.Length; i++)
+                {
+                    if (answer[i] == answer[i])
+                    {
+
+                    }
+                }
+            }
+        }
+    }
+}

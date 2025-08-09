@@ -1,0 +1,23 @@
+﻿using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int n = Convert.ToInt32(Console.ReadLine());
+
+            double amount = 0;
+
+            for (int i = 0; i < n; i++)
+            {
+                string[] s = Console.ReadLine().Split('#');
+
+                amount = double.Parse(s[2]) * double.Parse(s[1]);
+            }
+
+            Console.WriteLine(amount);
+        }
+    }
+}
